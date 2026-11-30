@@ -15,7 +15,8 @@
     "Comentario_Foro",
     "Reclamo",
     "Mascota",
-    "Documento_Condominio"
+    "Documento_Condominio",
+    "Aviso_Edificio"
    ],
    [
     "Usuario",
@@ -91,9 +92,10 @@
     "pos": "top"
    },
    {
-    "name": "DOCUMENTOS",
+    "name": "DOCUMENTOS Y AVISOS",
     "ids": [
-     "Documento_Condominio"
+     "Documento_Condominio",
+     "Aviso_Edificio"
     ],
     "pos": "top"
    },
@@ -220,7 +222,8 @@
     "users_forumcomment",
     "users_forumpost",
     "claims_claimticket",
-    "pets_pet"
+    "pets_pet",
+    "condo_buildingnotice"
    ],
    [
     "users_user",

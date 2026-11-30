@@ -1,6 +1,6 @@
 # Modelo de base de datos — LifeBetter AIoT (Fase 2)
 
-Modelo actualizado según la base de datos que usa hoy la plataforma (commit `e0832bc`, 23-11-2026). Reemplaza al modelo de la Fase 1 (`Fase 1/Evidencias Proyecto/Documentos de Diseño/Modelo de base de datos`), que se diseñó en Oracle Data Modeler antes de la implementación.
+Modelo actualizado según la base de datos que usa hoy la plataforma (commit `bbf36f6`, 30-11-2026). Reemplaza al modelo de la Fase 1 (`Fase 1/Evidencias Proyecto/Documentos de Diseño/Modelo de base de datos`), que se diseñó en Oracle Data Modeler antes de la implementación.
 
 ## Archivos
 
@@ -10,7 +10,7 @@ Modelo actualizado según la base de datos que usa hoy la plataforma (commit `e0
 | `Diagrama Modelo Relacional 1 - Núcleo - LB (Fase 2).png` | Núcleo: perfiles de usuario arriba, `users_user` y `condo_condominium` al centro, y tablas de unión y solicitudes de residentes abajo; columnas, tipos, claves (P, F, U) y `*` para las obligatorias. Las tablas punteadas son de otra área y se muestran solo con su `id`. |
 | `Diagrama Modelo Relacional 2 - Finanzas - LB (Fase 2).png` | Finanzas: cobros arriba, tablas compartidas al centro y espacios comunes con sus reservas abajo; columnas, tipos, claves (P, F, U) y `*` para las obligatorias. Las tablas punteadas son de otra área y se muestran solo con su `id`. |
 | `Diagrama Modelo Relacional 3 - Seguridad - LB (Fase 2).png` | Seguridad: control vehicular arriba, tablas compartidas al centro y portería abajo; columnas, tipos, claves (P, F, U) y `*` para las obligatorias. Las tablas punteadas son de otra área y se muestran solo con su `id`. |
-| `Diagrama Modelo Relacional 4 - Comunidad e infraestructura - LB (Fase 2).png` | Comunidad e infraestructura: foro, reclamos y mascotas arriba, tablas compartidas al centro, convenios, infraestructura y documentos del condominio abajo; columnas, tipos, claves (P, F, U) y `*` para las obligatorias. Las tablas punteadas son de otra área y se muestran solo con su `id`. |
+| `Diagrama Modelo Relacional 4 - Comunidad e infraestructura - LB (Fase 2).png` | Comunidad e infraestructura: foro, reclamos, mascotas y avisos del edificio arriba, tablas compartidas al centro, convenios, infraestructura y documentos del condominio abajo; columnas, tipos, claves (P, F, U) y `*` para las obligatorias. Las tablas punteadas son de otra área y se muestran solo con su `id`. |
 | `Diagrama Modelo Relacional 5 - Mesa de soporte - LB (Fase 2).png` | Mesa de soporte: tickets y mensajes arriba y tablas compartidas abajo; columnas, tipos, claves (P, F, U) y `*` para las obligatorias. Las tablas punteadas son de otra área y se muestran solo con su `id`. |
 | `Fuentes de los diagramas/` | Distribución por filas de cada diagrama (`Distribución de los diagramas.json`) y lista de relaciones del modelo lógico (`Modelo Lógico.mmd`). Todos los diagramas se dibujaron con una distribución manual para que las relaciones no se crucen. |
 | `Modelo Base de Datos - LB (Fase 2).sql` | Script DDL en sintaxis PostgreSQL: tablas, claves primarias, únicas, foráneas y restricciones. |
@@ -36,7 +36,7 @@ Modelo actualizado según la base de datos que usa hoy la plataforma (commit `e0
 | `common_expense_bills` | `expenses_expensebill` |
 | `transbank_transactions` | `payments_transbanktransaction` |
 
-En la Fase 1 había 10 tablas. Hoy el proyecto tiene 33 tablas propias. Las nuevas cubren: gastos comunes por período, multas, personal, foro, inspecciones físicas, estacionamientos, mejoras del edificio, vehículos autorizados y lecturas de patentes (LPR), notificaciones, cámaras, reclamos, mascotas, convenios, dispositivos para notificaciones push, la mesa de soporte, las solicitudes de alta y baja de residentes, las alertas del botón de emergencia y los documentos del condominio.
+En la Fase 1 había 10 tablas. Hoy el proyecto tiene 34 tablas propias. Las nuevas cubren: gastos comunes por período, multas, personal, foro, inspecciones físicas, estacionamientos, mejoras del edificio, vehículos autorizados y lecturas de patentes (LPR), notificaciones, cámaras, reclamos, mascotas, convenios, dispositivos para notificaciones push, la mesa de soporte, las solicitudes de alta y baja de residentes, las alertas del botón de emergencia, los documentos del condominio y los avisos del edificio.
 
 ## Tablas del proyecto
 
@@ -131,7 +131,7 @@ En el diagrama, arriba están las tablas que dependen de un usuario (ficha de em
 |---|---|---|---|---|
 | `id` | BIGINT | PK | Sí |  |
 | `recipient_id` | BIGINT | FK → `users_user` | Sí |  |
-| `category` | VARCHAR(20) |  | Sí | Valores: VEHICULO, ENCOMIENDA, GASTO_COMUN, SEGURIDAD, RECLAMO, SOPORTE, RESIDENTES, DOCUMENTO |
+| `category` | VARCHAR(20) |  | Sí | Valores: VEHICULO, ENCOMIENDA, GASTO_COMUN, SEGURIDAD, RECLAMO, SOPORTE, RESIDENTES, DOCUMENTO, COMUNIDAD |
 | `title` | VARCHAR(140) |  | Sí |  |
 | `message` | TEXT |  | Sí |  |
 | `action_url` | VARCHAR(255) |  | Sí |  |
@@ -271,6 +271,7 @@ En el diagrama, arriba están los cobros (transacciones Webpay, boletas, multas 
 | `id` | BIGINT | PK | Sí |  |
 | `condominium_id` | BIGINT | FK → `condo_condominium` | Sí |  |
 | `name` | VARCHAR(100) |  | Sí |  |
+| `kind` | VARCHAR(20) |  | Sí | Valores: QUINCHO, SALON, CENTRO_EVENTOS, CANCHA, PISCINA, GIMNASIO, OTRO |
 | `description` | TEXT |  | No |  |
 | `capacity` | INTEGER |  | Sí |  |
 | `fee` | NUMERIC(10,2) |  | Sí |  |
@@ -286,6 +287,8 @@ En el diagrama, arriba están los cobros (transacciones Webpay, boletas, multas 
 | `user_id` | BIGINT | FK → `users_user` | Sí |  |
 | `start_time` | TIMESTAMP |  | Sí |  |
 | `end_time` | TIMESTAMP |  | Sí |  |
+| `guests` | INTEGER |  | Sí |  |
+| `amount` | NUMERIC(10,2) |  | Sí |  |
 | `status` | VARCHAR(10) |  | Sí | Valores: CONFIRMED, CANCELLED |
 | `created_at` | TIMESTAMP |  | Sí |  |
 
@@ -491,7 +494,7 @@ En el diagrama, arriba están el control vehicular (vehículos autorizados, lect
 
 ### Diagrama 4 · Comunidad e infraestructura
 
-En el diagrama, arriba está la comunidad (foro, reclamos y mascotas), al centro las tablas compartidas (`users_user`, `condo_condominium` y `condo_department`) y abajo los convenios, la infraestructura (inspecciones físicas y mejoras del edificio) y los documentos del condominio (`condo_condodocument`).
+En el diagrama, arriba está la comunidad (foro, reclamos, mascotas y avisos del edificio), al centro las tablas compartidas (`users_user`, `condo_condominium` y `condo_department`) y abajo los convenios, la infraestructura (inspecciones físicas y mejoras del edificio) y los documentos del condominio (`condo_condodocument`).
 
 **`users_forumcomment`** — forum comment
 
@@ -510,7 +513,7 @@ En el diagrama, arriba está la comunidad (foro, reclamos y mascotas), al centro
 | `id` | BIGINT | PK | Sí |  |
 | `author_id` | BIGINT | FK → `users_user` | Sí |  |
 | `condominium_id` | BIGINT | FK → `condo_condominium` | No |  |
-| `category` | VARCHAR(10) |  | Sí | Valores: GENERAL, AVISO, CONSULTA, VENTA, EVENTO, MASCOTAS |
+| `category` | VARCHAR(10) |  | Sí | Valores: GENERAL, CONSULTA, VENTA, EVENTO, MASCOTAS |
 | `title` | VARCHAR(200) |  | Sí |  |
 | `content` | TEXT |  | Sí |  |
 | `image` | VARCHAR(100) |  | No |  |
@@ -640,6 +643,19 @@ En el diagrama, arriba está la comunidad (foro, reclamos y mascotas), al centro
 | `created_at` | TIMESTAMP |  | Sí |  |
 | `updated_at` | TIMESTAMP |  | Sí |  |
 
+**`condo_buildingnotice`** — Aviso del edificio
+
+| Columna | Tipo | Clave | Obligatoria | Observación |
+|---|---|---|---|---|
+| `id` | BIGINT | PK | Sí |  |
+| `condominium_id` | BIGINT | FK → `condo_condominium` | Sí |  |
+| `kind` | VARCHAR(12) |  | Sí | Valores: MANTENCION, CORTE, SEGURIDAD, GENERAL |
+| `title` | VARCHAR(120) |  | Sí |  |
+| `message` | TEXT |  | Sí |  |
+| `author_id` | BIGINT | FK → `users_user` | No |  |
+| `recipients` | INTEGER |  | Sí |  |
+| `created_at` | TIMESTAMP |  | Sí |  |
+
 **Relaciones del diagrama**
 
 - `users_forumcomment.post_id` → `users_forumpost` (muchos a uno)
@@ -665,6 +681,8 @@ En el diagrama, arriba está la comunidad (foro, reclamos y mascotas), al centro
 - `condo_condodocument.condominium_id` → `condo_condominium` (muchos a uno)
 - `condo_condodocument.department_id` → `condo_department` (muchos a uno, opcional)
 - `condo_condodocument.uploaded_by_id` → `users_user` (muchos a uno, opcional)
+- `condo_buildingnotice.condominium_id` → `condo_condominium` (muchos a uno)
+- `condo_buildingnotice.author_id` → `users_user` (muchos a uno, opcional)
 
 ### Diagrama 5 · Mesa de soporte
 

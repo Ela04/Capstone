@@ -1,8 +1,8 @@
 # Evidencias de pruebas — LifeBetter AIoT
 
-Una carpeta por caso de la planilla `Casos_de_Prueba_LifeBetter.xlsx` (CP01 a CP71, 75 casos aprobados).
+Una carpeta por caso de la planilla `Casos_de_Prueba_LifeBetter.xlsx` (CP01 a CP74, 78 casos aprobados).
 Las capturas se tomaron sobre el sistema en ejecución en el entorno local (Chrome automatizado con Playwright y llamadas reales a la API), con datos ficticios de `seed_data`. Se guardaron en JPG para reducir el peso del repositorio.
-La salida completa de la suite automatizada está en `Pruebas automatizadas/salida_pytest_commit_e0832bc.txt` (140 passed).
+La salida completa de la suite automatizada está en `Pruebas automatizadas/salida_pytest_commit_936716b.txt` (147 passed).
 
 | Caso | Qué se prueba | Archivos |
 |---|---|---|
@@ -61,8 +61,8 @@ La salida completa de la suite automatizada está en `Pruebas automatizadas/sali
 | [CP49](<CP49 - App Móvil - Módulos del Residente - Verificar desde l>) | App Móvil - Módulos del Residente - Verificar desde l | 20 |
 | [CP50](<CP50 - App Móvil - Notificaciones Push y Avisos - Verificar>) | App Móvil - Notificaciones Push y Avisos - Verificar | 7 |
 | [CP51](<CP51 - Panel Gerencial - Navegación por Condominio y Personal>) | Panel Gerencial - Navegación por Condominio y Personal | 3 |
-| [CP52](<CP52 - Dashboard del Residente - Indicadores y Reservas sin Montos>) | Dashboard del Residente - Indicadores y Reservas sin Montos | 1 |
-| [CP53](<CP53 - Portada Pública (Home)>) | Portada Pública (Home) | 2 |
+| [CP52](<CP52 - Dashboard del Residente - Indicadores y Monto de las Reservas>) | Dashboard del Residente - Indicadores y monto de las reservas | 2 |
+| [CP53](<CP53 - Portada Pública (Home)>) | Portada Pública (Home) | 3 |
 | [CP54](<CP54 - Seguridad AIoT - Simulador LPR y Encomiendas por Rol>) | Seguridad AIoT - Simulador LPR y Encomiendas por Rol | 2 |
 | [CP55](<CP55 - Validación de Datos - RUT, Nombres y Teléfonos>) | Validación de Datos - RUT, Nombres y Teléfonos | 4 |
 | [CP56](<CP56 - Gastos Comunes - Aviso de Boleta Emitida>) | Gastos Comunes - Aviso de Boleta Emitida | 3 |
@@ -70,14 +70,17 @@ La salida completa de la suite automatizada está en `Pruebas automatizadas/sali
 | [CP58](<CP58 - Datos de Demostración - Fotos de Fachadas, Cámaras y Foro>) | Datos de Demostración - Fotos de Fachadas, Cámaras y Foro | 3 |
 | [CP59](<CP59 - Mesa de Soporte LifeBetter - Tickets, Acceso y SLA>) | Mesa de Soporte LifeBetter - Tickets, Acceso y SLA | 15 |
 | [CP60](<CP60 - Informe Mensual - KPIs, PDF y Acceso>) | Informe Mensual - KPIs, PDF y Acceso | 5 |
-| [CP61](<CP61 - Portada Pública - Video Promocional y Modo Día>) | Portada Pública - Video Promocional y Modo Día | 7 |
+| [CP61](<CP61 - Portada Pública - Video Promocional y Modo Día>) | Portada Pública - Video Promocional y Modo Día | 9 |
 | [CP62](<CP62 - Seguridad AIoT - Cámara IA por Foto (Web y App)>) | Seguridad AIoT - Cámara IA por foto (web y app) | 7 |
 | [CP63](<CP63 - Gestión de Residentes - Solicitudes de Alta y Baja>) | Gestión de Residentes - Solicitudes de alta y baja | 10 |
 | [CP64](<CP64 - Gastos Comunes - Multas en UTM>) | Gastos Comunes - Multas en UTM | 5 |
 | [CP65](<CP65 - Seguridad AIoT - Cámara IA con YOLOv9 + OCR>) | Seguridad AIoT - Cámara IA con YOLOv9 + OCR | 6 |
-| [CP66](<CP66 - Conserjería - Botón de Emergencia>) | Conserjería - Botón de emergencia | 7 |
+| [CP66](<CP66 - Conserjería - Botón de Emergencia>) | Conserjería - Botón de emergencia | 10 |
 | [CP67](<CP67 - Seguridad AIoT - Autorización Manual de Patentes>) | Seguridad AIoT - Autorización manual de patentes | 5 |
 | [CP68](<CP68 - Documentos del Condominio - Publicación y Descarga>) | Documentos del condominio - Publicación, visibilidad y descarga | 7 |
 | [CP69](<CP69 - Asistente LifeBetter - Datos del Usuario y Ayuda>) | Asistente LifeBetter - Datos del usuario y ayuda de la plataforma | 3 |
 | [CP70](<CP70 - Configuración - Tema Oscuro y Contraseña>) | Configuración - Tema oscuro y cambio de contraseña (web) | 5 |
 | [CP71](<CP71 - App Móvil - Gráficos, Configuración y Menú del Conserje>) | App móvil - Gráficos, Mi cuenta, tema oscuro y menú del conserje | 9 |
+| [CP72](<CP72 - Espacios Comunes - Reservas con Calendario, Aforo y Monto>) | Espacios comunes - Reservas con calendario, aforo y monto (web y app) | 8 |
+| [CP73](<CP73 - Comunicación - Avisos del Edificio y Foro>) | Comunicación - Avisos del edificio y foro sin avisos | 7 |
+| [CP74](<CP74 - Interfaz Gráfica - Barra del Residente Responsiva y Campana>) | Interfaz gráfica - Barra del residente responsiva y campana | 3 |

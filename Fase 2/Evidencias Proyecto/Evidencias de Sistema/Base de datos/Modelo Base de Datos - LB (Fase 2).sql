@@ -187,6 +187,18 @@ CREATE TABLE "condo_condodocument" (
     "updated_at" TIMESTAMP NOT NULL
 );
 
+-- Condominios, unidades e infraestructura: Aviso del edificio
+CREATE TABLE "condo_buildingnotice" (
+    "id" BIGSERIAL PRIMARY KEY,
+    "condominium_id" BIGINT NOT NULL,
+    "kind" VARCHAR(12) NOT NULL,
+    "title" VARCHAR(120) NOT NULL,
+    "message" TEXT NOT NULL,
+    "author_id" BIGINT,
+    "recipients" INTEGER NOT NULL,
+    "created_at" TIMESTAMP NOT NULL
+);
+
 -- Gastos comunes y multas: Gasto Común Global
 CREATE TABLE "expenses_commonexpense" (
     "id" BIGSERIAL PRIMARY KEY,
@@ -260,6 +272,7 @@ CREATE TABLE "espacioscomunes_commonarea" (
     "id" BIGSERIAL PRIMARY KEY,
     "condominium_id" BIGINT NOT NULL,
     "name" VARCHAR(100) NOT NULL,
+    "kind" VARCHAR(20) NOT NULL,
     "description" TEXT,
     "capacity" INTEGER NOT NULL,
     "fee" NUMERIC(10,2) NOT NULL,
@@ -274,6 +287,8 @@ CREATE TABLE "espacioscomunes_reservation" (
     "user_id" BIGINT NOT NULL,
     "start_time" TIMESTAMP NOT NULL,
     "end_time" TIMESTAMP NOT NULL,
+    "guests" INTEGER NOT NULL,
+    "amount" NUMERIC(10,2) NOT NULL,
     "status" VARCHAR(10) NOT NULL,
     "created_at" TIMESTAMP NOT NULL,
     CONSTRAINT "reservation_end_time_after_start_time" CHECK ("end_time" > "start_time")
@@ -544,6 +559,8 @@ ALTER TABLE "condo_buildingimprovement" ADD CONSTRAINT "fk_condo_buildingimprove
 ALTER TABLE "condo_condodocument" ADD CONSTRAINT "fk_condo_condodocument_condominium_id" FOREIGN KEY ("condominium_id") REFERENCES "condo_condominium" ("id");
 ALTER TABLE "condo_condodocument" ADD CONSTRAINT "fk_condo_condodocument_department_id" FOREIGN KEY ("department_id") REFERENCES "condo_department" ("id");
 ALTER TABLE "condo_condodocument" ADD CONSTRAINT "fk_condo_condodocument_uploaded_by_id" FOREIGN KEY ("uploaded_by_id") REFERENCES "users_user" ("id");
+ALTER TABLE "condo_buildingnotice" ADD CONSTRAINT "fk_condo_buildingnotice_condominium_id" FOREIGN KEY ("condominium_id") REFERENCES "condo_condominium" ("id");
+ALTER TABLE "condo_buildingnotice" ADD CONSTRAINT "fk_condo_buildingnotice_author_id" FOREIGN KEY ("author_id") REFERENCES "users_user" ("id");
 ALTER TABLE "expenses_commonexpense" ADD CONSTRAINT "fk_expenses_commonexpense_condominium_id" FOREIGN KEY ("condominium_id") REFERENCES "condo_condominium" ("id");
 ALTER TABLE "expenses_expensebill" ADD CONSTRAINT "fk_expenses_expensebill_department_id" FOREIGN KEY ("department_id") REFERENCES "condo_department" ("id");
 ALTER TABLE "expenses_expensebill" ADD CONSTRAINT "fk_expenses_expensebill_common_expense_id" FOREIGN KEY ("common_expense_id") REFERENCES "expenses_commonexpense" ("id");
