@@ -43,4 +43,6 @@ Los archivos individuales siguen el formato `Apellido_Nombre_N.N_APT122_Document
 
 ### Fase 3 — Presentación del proyecto
 
-Pendiente: diarios de reflexión 3.1 y presentación final ante la comisión con fecha 05/12/2026, aproximadamente 30 minutos.
+- [`Evidencias Grupales`](<Fase 3/Evidencias Grupales>): `Presentación Final del proyecto (Español).pptx` con el problema, la solución, la arquitectura, los módulos por rol, el proceso de ingeniería y el guion de la demo en vivo.
+
+Pendiente: diarios de reflexión 3.1 y presentación final ante la comisión con fecha 05/12/2026 (20 minutos de exposición con demo y 10 de preguntas).
